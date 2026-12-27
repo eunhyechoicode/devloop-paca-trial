@@ -38,6 +38,30 @@ class ParseDuration(unittest.TestCase):
         self.assertEqual(parse_duration("75:00"), 4500)
         self.assertEqual(parse_duration("25:00:00"), 90000)
 
+    def test_later_field_60_or_more(self):
+        for text in ("1:60", "1:75:00"):
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    parse_duration(text)
+
+    def test_later_field_not_two_digits(self):
+        for text in ("1:5", "1:005", "1:5:00"):
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    parse_duration(text)
+
+    def test_not_the_notation(self):
+        for text in ("", "65", "1:02:03:04", "a:05", "-1:05", "1:05.5"):
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    parse_duration(text)
+
+    def test_only_digits_0_to_9(self):
+        for text in (" 1:05", "+1:05", ":05", "1:05\n", "1_0:05", "\u0661:05", "1:0\u0665"):
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    parse_duration(text)
+
 
 if __name__ == "__main__":
     unittest.main()
