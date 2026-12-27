@@ -10,3 +10,11 @@ def format_seconds(seconds):
     if hours:
         return f"{hours}:{minutes:02}:{seconds:02}"
     return f"{minutes}:{seconds:02}"
+
+
+def parse_duration(text):
+    """Turn "1:05" into 65 and "1:01:05" into 3665."""
+    total = 0
+    for field in text.split(":"):
+        total = total * 60 + int(field)
+    return total
