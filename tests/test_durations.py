@@ -1,6 +1,6 @@
 import unittest
 
-from durations import format_seconds, parse_duration
+from durations import format_seconds, parse_duration, sum_durations
 
 
 class FormatSeconds(unittest.TestCase):
@@ -61,6 +61,17 @@ class ParseDuration(unittest.TestCase):
             with self.subTest(text=text):
                 with self.assertRaises(ValueError):
                     parse_duration(text)
+
+
+class SumDurations(unittest.TestCase):
+    def test_minutes_and_seconds(self):
+        self.assertEqual(sum_durations(["1:05", "0:55"]), "2:00")
+
+    def test_crosses_the_hour(self):
+        self.assertEqual(sum_durations(["59:30", "0:30"]), "1:00:00")
+
+    def test_mixed_notations(self):
+        self.assertEqual(sum_durations(["1:01:05", "2:55"]), "1:04:00")
 
 
 if __name__ == "__main__":

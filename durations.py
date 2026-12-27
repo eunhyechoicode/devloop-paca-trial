@@ -22,3 +22,8 @@ def parse_duration(text):
     for field in text.split(":"):
         total = total * 60 + int(field)
     return total
+
+
+def sum_durations(texts):
+    """Turn ["1:05", "0:55"] into "2:00"."""
+    return format_seconds(sum(parse_duration(text) for text in texts))
