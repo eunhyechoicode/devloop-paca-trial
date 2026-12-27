@@ -73,6 +73,22 @@ class SumDurations(unittest.TestCase):
     def test_mixed_notations(self):
         self.assertEqual(sum_durations(["1:01:05", "2:55"]), "1:04:00")
 
+    def test_one_notation(self):
+        self.assertEqual(sum_durations(["1:01:05"]), "1:01:05")
+
+    def test_empty_list(self):
+        self.assertEqual(sum_durations([]), "0:00")
+
+    def test_rejected_notation(self):
+        with self.assertRaises(ValueError):
+            sum_durations(["1:05", "abc"])
+
+    def test_tuple(self):
+        self.assertEqual(sum_durations(("1:05", "0:55")), "2:00")
+
+    def test_generator(self):
+        self.assertEqual(sum_durations(text for text in ("1:05", "0:55")), "2:00")
+
 
 if __name__ == "__main__":
     unittest.main()
