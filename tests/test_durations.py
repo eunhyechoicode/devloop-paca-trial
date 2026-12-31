@@ -1,6 +1,6 @@
 import unittest
 
-from durations import format_seconds, parse_duration, sum_durations
+from durations import format_seconds, parse_duration, subtract_durations, sum_durations
 
 
 class FormatSeconds(unittest.TestCase):
@@ -88,6 +88,29 @@ class SumDurations(unittest.TestCase):
 
     def test_generator(self):
         self.assertEqual(sum_durations(text for text in ("1:05", "0:55")), "2:00")
+
+
+class SubtractDurations(unittest.TestCase):
+    def test_minutes_and_seconds(self):
+        self.assertEqual(subtract_durations("2:00", "0:55"), "1:05")
+
+    def test_mixed_notations(self):
+        self.assertEqual(subtract_durations("1:04:00", "2:55"), "1:01:05")
+        self.assertEqual(subtract_durations("1:00:00", "0:30"), "59:30")
+
+    def test_same_length(self):
+        self.assertEqual(subtract_durations("1:05", "1:05"), "0:00")
+        self.assertEqual(subtract_durations("60:00", "1:00:00"), "0:00")
+
+    def test_first_smaller(self):
+        with self.assertRaisesRegex(ValueError, "first duration"):
+            subtract_durations("0:55", "2:00")
+
+    def test_rejected_notation(self):
+        for first, second in (("abc", "0:55"), ("2:00", "abc")):
+            with self.subTest(first=first, second=second):
+                with self.assertRaisesRegex(ValueError, "M:SS"):
+                    subtract_durations(first, second)
 
 
 if __name__ == "__main__":
