@@ -6,5 +6,6 @@ report, and what the reviews found.
 
 | Story | Summary | Work items | Pull request |
 |---|---|---|---|
+| [OLD-1](OLD-1-subtract-durations/README.md) | subtract_durations gives the difference between two duration notations as a notation | 2 | [#4](https://github.com/eunhyechoicode/devloop-paca-trial/pull/4) |
 | [TRY-1](TRY-1-parse-duration/README.md) | parse_duration turns "1:01:05" style durations back into seconds | 2 | [#1](https://github.com/eunhyechoicode/devloop-paca-trial/pull/1) |
 | [TRY-4](TRY-4-sum-durations/README.md) | sum_durations adds several duration notations and returns the total as a notation | 2 | [#2](https://github.com/eunhyechoicode/devloop-paca-trial/pull/2) |
