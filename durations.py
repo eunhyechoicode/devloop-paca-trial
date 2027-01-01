@@ -29,6 +29,12 @@ def sum_durations(texts):
     return format_seconds(sum(parse_duration(text) for text in texts))
 
 
+def average_duration(texts):
+    """Turn ["1:00", "2:00"] into "1:30"; half a second goes up."""
+    seconds = [parse_duration(text) for text in texts]
+    return format_seconds((2 * sum(seconds) + len(seconds)) // (2 * len(seconds)))
+
+
 def subtract_durations(first, second):
     """Turn "2:00" and "0:55" into "1:05"."""
     first_seconds = parse_duration(first)

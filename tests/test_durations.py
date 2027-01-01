@@ -1,6 +1,12 @@
 import unittest
 
-from durations import format_seconds, parse_duration, subtract_durations, sum_durations
+from durations import (
+    average_duration,
+    format_seconds,
+    parse_duration,
+    subtract_durations,
+    sum_durations,
+)
 
 
 class FormatSeconds(unittest.TestCase):
@@ -88,6 +94,25 @@ class SumDurations(unittest.TestCase):
 
     def test_generator(self):
         self.assertEqual(sum_durations(text for text in ("1:05", "0:55")), "2:00")
+
+
+class AverageDurations(unittest.TestCase):
+    def test_minutes_and_seconds(self):
+        self.assertEqual(average_duration(["1:00", "2:00", "3:00"]), "2:00")
+
+    def test_mixed_notations(self):
+        self.assertEqual(average_duration(["59:30", "1:00:30"]), "1:00:00")
+
+    def test_rounds_to_nearest_second(self):
+        self.assertEqual(average_duration(["0:01", "0:01", "0:02"]), "0:01")
+        self.assertEqual(average_duration(["0:01", "0:02", "0:02"]), "0:02")
+
+    def test_half_a_second_goes_up(self):
+        self.assertEqual(average_duration(["0:01", "0:02"]), "0:02")
+        self.assertEqual(average_duration(["0:02", "0:03"]), "0:03")
+
+    def test_one_notation(self):
+        self.assertEqual(average_duration(["1:01:05"]), "1:01:05")
 
 
 class SubtractDurations(unittest.TestCase):
