@@ -27,3 +27,12 @@ def parse_duration(text):
 def sum_durations(texts):
     """Turn ["1:05", "0:55"] into "2:00"."""
     return format_seconds(sum(parse_duration(text) for text in texts))
+
+
+def subtract_durations(first, second):
+    """Turn "2:00" and "0:55" into "1:05"."""
+    first_seconds = parse_duration(first)
+    second_seconds = parse_duration(second)
+    if first_seconds < second_seconds:
+        raise ValueError("first duration must not be smaller than the second")
+    return format_seconds(first_seconds - second_seconds)
