@@ -114,6 +114,24 @@ class AverageDurations(unittest.TestCase):
     def test_one_notation(self):
         self.assertEqual(average_duration(["1:01:05"]), "1:01:05")
 
+    def test_empty_list(self):
+        with self.assertRaisesRegex(ValueError, "no duration"):
+            average_duration([])
+
+    def test_rejected_notation(self):
+        with self.assertRaises(ValueError):
+            average_duration(["1:05", "abc"])
+
+    def test_tuple(self):
+        self.assertEqual(average_duration(("1:05", "0:55")), "1:00")
+
+    def test_generator(self):
+        self.assertEqual(average_duration(text for text in ("1:05", "0:55")), "1:00")
+
+    def test_empty_generator(self):
+        with self.assertRaisesRegex(ValueError, "no duration"):
+            average_duration(text for text in ())
+
 
 class SubtractDurations(unittest.TestCase):
     def test_minutes_and_seconds(self):

@@ -32,6 +32,8 @@ def sum_durations(texts):
 def average_duration(texts):
     """Turn ["1:00", "2:00"] into "1:30"; half a second goes up."""
     seconds = [parse_duration(text) for text in texts]
+    if not seconds:
+        raise ValueError("there is no duration to average")
     return format_seconds((2 * sum(seconds) + len(seconds)) // (2 * len(seconds)))
 
 
