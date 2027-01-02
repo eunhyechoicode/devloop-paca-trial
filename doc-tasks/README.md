@@ -6,6 +6,7 @@ report, and what the reviews found.
 
 | Story | Summary | Work items | Pull request |
 |---|---|---|---|
+| [FRESH-1](FRESH-1-is-duration/README.md) | is_duration tells whether a text is a duration notation | 2 | [#6](https://github.com/eunhyechoicode/devloop-paca-trial/pull/6) |
 | [OLD-1](OLD-1-subtract-durations/README.md) | subtract_durations gives the difference between two duration notations as a notation | 2 | [#4](https://github.com/eunhyechoicode/devloop-paca-trial/pull/4) |
 | [OLD-4](OLD-4-average-duration/README.md) | average_duration gives the mean of several duration notations as a notation | 2 | [#5](https://github.com/eunhyechoicode/devloop-paca-trial/pull/5) |
 | [TRY-1](TRY-1-parse-duration/README.md) | parse_duration turns "1:01:05" style durations back into seconds | 2 | [#1](https://github.com/eunhyechoicode/devloop-paca-trial/pull/1) |
