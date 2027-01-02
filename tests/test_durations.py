@@ -191,6 +191,12 @@ class RoundToMinute(unittest.TestCase):
     def test_crosses_the_hour(self):
         self.assertEqual(round_to_minute("59:30"), "1:00:00")
 
+    def test_rejected_notation(self):
+        for text in ("", "65", "abc", "1:60", "1:5", " 1:05"):
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    round_to_minute(text)
+
 
 if __name__ == "__main__":
     unittest.main()
