@@ -3,6 +3,7 @@ import unittest
 from durations import (
     average_duration,
     format_seconds,
+    is_duration,
     parse_duration,
     subtract_durations,
     sum_durations,
@@ -67,6 +68,18 @@ class ParseDuration(unittest.TestCase):
             with self.subTest(text=text):
                 with self.assertRaises(ValueError):
                     parse_duration(text)
+
+
+class IsDuration(unittest.TestCase):
+    def test_accepted_notation(self):
+        for text in ("1:05", "1:01:05"):
+            with self.subTest(text=text):
+                self.assertIs(is_duration(text), True)
+
+    def test_rejected_notation(self):
+        for text in ("abc", "", "1:75"):
+            with self.subTest(text=text):
+                self.assertIs(is_duration(text), False)
 
 
 class SumDurations(unittest.TestCase):
