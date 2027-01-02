@@ -24,6 +24,15 @@ def parse_duration(text):
     return total
 
 
+def is_duration(text):
+    """Turn "1:05" into True and "abc" into False."""
+    try:
+        parse_duration(text)
+    except ValueError:
+        return False
+    return True
+
+
 def sum_durations(texts):
     """Turn ["1:05", "0:55"] into "2:00"."""
     return format_seconds(sum(parse_duration(text) for text in texts))
