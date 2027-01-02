@@ -53,3 +53,8 @@ def subtract_durations(first, second):
     if first_seconds < second_seconds:
         raise ValueError("first duration must not be smaller than the second")
     return format_seconds(first_seconds - second_seconds)
+
+
+def round_to_minute(text):
+    """Turn "1:29" into "1:00"; half a minute goes up."""
+    return format_seconds((parse_duration(text) + 30) // 60 * 60)

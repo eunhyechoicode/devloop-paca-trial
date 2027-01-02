@@ -5,6 +5,7 @@ from durations import (
     format_seconds,
     is_duration,
     parse_duration,
+    round_to_minute,
     subtract_durations,
     sum_durations,
 )
@@ -167,6 +168,28 @@ class SubtractDurations(unittest.TestCase):
             with self.subTest(first=first, second=second):
                 with self.assertRaisesRegex(ValueError, "M:SS"):
                     subtract_durations(first, second)
+
+
+class RoundToMinute(unittest.TestCase):
+    def test_less_than_half_a_minute_goes_down(self):
+        self.assertEqual(round_to_minute("1:29"), "1:00")
+
+    def test_half_a_minute_goes_up(self):
+        self.assertEqual(round_to_minute("1:30"), "2:00")
+
+    def test_whole_minute(self):
+        self.assertEqual(round_to_minute("1:00"), "1:00")
+
+    def test_less_than_a_minute(self):
+        self.assertEqual(round_to_minute("0:29"), "0:00")
+        self.assertEqual(round_to_minute("0:30"), "1:00")
+
+    def test_hours(self):
+        self.assertEqual(round_to_minute("1:01:29"), "1:01:00")
+        self.assertEqual(round_to_minute("1:01:30"), "1:02:00")
+
+    def test_crosses_the_hour(self):
+        self.assertEqual(round_to_minute("59:30"), "1:00:00")
 
 
 if __name__ == "__main__":
